@@ -1,0 +1,971 @@
+/*:root is the settings for the page, storing stuff like fonts and colours, reuse for convenience */
+:root {
+    
+    --serif: 'Didot', serif
+}
+
+* {
+    box-sizing: border-box;
+    margin:0;
+    padding:0;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: rgba(216,210,197);
+}
+/*var helps a lot with using same stored settings at :root we can sub in easily*/
+body {
+    margin: 0;
+    color: rgb(26, 26, 26);
+    font-family:Helvetica, Arial, sans-serif;
+    isolation: isolate;
+    position: relative;
+    background: transparent
+}
+
+
+
+
+/* those are for adjusting the transluctant glass effect for background */
+
+/*this section means initially the navigation bar there is no underline*/
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+button,
+input {
+    font: inherit
+}
+
+button {
+    cursor: pointer
+}
+
+/*makes images stay responsive, no overflowing or anything*/
+img {
+    display: block;
+    max-width: 100%;
+    height: auto
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+/*this makes all h1, h2, h3 using the serif setting, which is didot.*/
+h1,
+h2,
+h3 {
+    font-family: Didot, serif;
+    font-weight: 400;
+    line-height: 1.04
+}
+
+
+h2 {
+    font-size: clamp(48px, 6.2vw, 64px);
+    margin-bottom: 30px
+}
+
+h3 {
+    font-size: 30px;
+    margin-bottom: 12px
+}
+/*highlight word settings*/
+em {
+    font-weight: 400;
+    color: #862c26
+}
+
+p {
+    max-width: 70ch
+}
+
+/*this is outline style for people who use keyboard*/
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #795846;
+    outline-offset: 5px
+}
+
+/*button for skipping*/
+.skip {
+    position: absolute;
+    left: -9999px
+}
+
+.skip:focus {
+    left: 12px;
+    top: 12px;
+    z-index: 120;
+    background: #fff;
+    padding: 10px
+}
+
+/* this is the progress bar on top that as you go down the bar increase*/
+#progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    border-radius: 4px;
+    background: rgb(94, 99, 75);
+    width: 0;
+    z-index: 200;
+}
+
+.mono,
+.micro,
+.eyebrow,
+.edition {
+    font: 10pt Helvetica, Arial, sans-serif;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: rgb(26,26,26)
+}
+
+/* Fine editorial navigation, without thick cards or saturated colors. */
+.header {
+    position: sticky;
+    top: 10px;
+    z-index: 50;
+    width: calc(100% - 12vw);
+    margin: 24px auto 0;
+    padding: 20px 2.5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: rgba(216,210,197, .68);
+    backdrop-filter: blur(22px);
+    border: 1px solid rgb(94,99,75); 
+    
+    flex-wrap: wrap;
+  
+
+}
+
+.brand {
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1;
+    letter-spacing: -.045em;
+    white-space: nowrap
+}
+
+
+
+/*style for navigation bar and links*/
+.nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(12px, 1.7vw, 28px);
+    list-style: none;
+    padding: 0;
+    margin: 0
+}
+
+.nav a {
+    font-size: 16px;
+    white-space: nowrap;
+    position: relative;
+    display: block;
+    padding: 7px 0
+}
+
+.nav a:after {
+    content: '';
+    height: 1px;
+    background-color: rgb(94,99,75);
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform .3s
+}
+/*creates underline when hovered*/
+.nav a:hover:after,
+.nav a.active:after {
+    transform: scaleX(1);
+    transform-origin: left
+}
+
+.edition {
+    white-space: nowrap
+}
+
+.menu-toggle {
+    display: none
+}
+
+/* Main cover: a single oversized masthead crosses the upper edge of a wide fashion photograph. */
+.hero {
+    width: calc(100% - 12vw);
+    margin: 0 auto 50px;
+    padding: 26px 2.5vw 18px;
+    position: relative;
+    isolation: isolate;
+    min-height: 0;
+    overflow: hidden
+}
+
+
+.hero-kicker {
+    display: flex;
+    justify-content: space-between;
+    max-width: none;
+    margin: 0 0 19px
+}
+
+/*This is creating a container about the photo*/
+.hero-frame {
+    position: relative;
+    margin-top: 5.1vw;
+    width: 81%;
+    height: clamp(360px, 40vw, 690px);
+    overflow: hidden;
+    background: #d9cbb8
+}
+
+/*Putting the photo in the container and setting up size and styles*/
+.hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
+    transform: translateY(var(--shift, 0px));
+    will-change: transform
+}
+
+.hero-content {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+}
+
+
+
+.hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(48px, 5vw, 64px);
+    font-weight: 400;
+    white-space: nowrap;
+    letter-spacing: -.067em;
+    line-height: .9;
+    margin: 0;
+    position: absolute;
+    top: 45px;
+    left: 2.3vw;
+    right: auto;
+    color: #26251f
+}
+
+.hero h1 span {
+    font-weight: 400;
+    color: inherit
+}
+
+.hero-sub {
+    position: absolute;
+    left: 4vw;
+    bottom: 65px;
+    font: clamp(24px, 2.5vw, 32px)/.96 var(--serif);
+    letter-spacing: -.055em;
+    margin: 0;
+    color: #292822;
+    text-shadow: 0 1px 15px rgba(245, 241, 228, .35)
+}
+
+.hero-sub em {
+    color: inherit
+}
+
+.hero-aside {
+    position: absolute;
+    right: 2.5vw;
+    bottom: 64px;
+    width: 14.5%;
+    font-size: 13px;
+    line-height: 1.5
+}
+
+.hero-aside p {
+    margin-bottom: 20px
+}
+
+.hero-index {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    border-top: 1px solid rgb(26, 26, 26);
+    padding-top: 12px
+}
+
+.hero-shade {
+    display: none
+}
+
+/*general settings for the buttons*/
+.cta,
+.btn,
+.button,
+.backtop {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    border: 1px solid rgb(26, 26, 26);
+    padding: 10px 20px;
+    border-radius: 99px;
+    background: rgb(26, 26, 26);
+    font: 14px/1.4 Helvetica, Arial, sans-serif;
+    transition: background .3s, transform .3s;
+    color: #d8d2c5;
+}
+
+/*how the hover effects look like on the buttons*/
+.cta:hover,
+.btn:hover,
+.button:hover,
+.backtop:hover {
+    background: #a7adb3;
+    transform: translateY(-3px);
+    color: rgb(26,26,26);
+
+}
+
+/*Moving text banner in the index*/
+.ticker {
+    width: 88%;
+    margin: auto;
+    overflow: hidden;
+    padding: 12px 0;
+    border-top: 1px solid rgb(94, 99, 75);
+    border-bottom: 1px solid rgb(94, 99, 75);
+    white-space: nowrap;
+    color: rgb(94,99,75);
+    font: 12px Helvetica, Arial, sans-serif;
+    letter-spacing: .18em
+}
+
+/* infinite stands for the text continues moving on*/
+.ticker span {
+    display: inline-block;
+    animation: marquee 10s linear infinite
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(200%);
+    }
+
+    100% {
+        transform: translateX(-100%);
+    }
+}
+
+/* Magazine spreads use generous whitespace instead of repeating opaque cards. */
+.manifesto {
+    padding: 9vw 8vw;
+    max-width: 1450px;
+    margin: auto
+}
+
+/*controls spacing and width of your manifesto section*/
+.manifesto h2 {
+    font-size: clamp(48px, 5vw, 64px);
+    margin: 28px 0;
+    text-transform: none;
+    text-shadow:1px 1px 1px #26251f;
+}
+
+.manifesto p:not(.mono) {
+    font-size: 16px;
+    max-width: 550px;
+    color: rgb(26, 26, 26);
+}
+
+/*exhibit container*/
+.exhibit {
+    width: 88%;
+    margin: 0 auto 8vw;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 6vw;
+    align-items: center
+}
+
+/*exhibit hover effects*/
+.exhibit img {
+    width: 100%;
+    height: clamp(300px, 40vw, 580px);
+    object-fit: cover;
+    transition: filter .5s, transform .7s;
+    filter: saturate(.72)
+}
+
+.exhibit:hover img {
+    filter: saturate(1);
+    transform: scale(1.01)
+}
+
+.exhibit h2 {
+    font-size: clamp(48px, 6vw, 64px);
+    text-transform: none
+}
+
+.chapter-list {
+    width: 88%;
+    margin: 0 auto 8vw
+}
+
+.chapter-list a {
+    display: flex;
+    align-items: center;
+    gap: 4vw;
+    border-top: 1px solid rgb(94, 99, 75);
+    padding: 24px 0;
+    transition: padding .3s, background .3s;
+}
+
+.chapter-list a:last-child {
+    border-bottom: 1px solid rgb(94, 99, 75)
+}
+
+.chapter-list a span {
+    font: clamp(48px, 5.5vw, 64px)/1 var(--serif);
+    letter-spacing: -.045em
+}
+
+.chapter-list a b {
+    margin-left: auto;
+    font-size: 28px;
+    font-weight: 400
+}
+
+.chapter-list a:hover {
+    padding-left: 20px;
+    padding-right: 12px;
+    background-color: rgb(26,26,26);
+    color: #d8d2c5;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid rgb(94, 99, 75);
+    padding: 14px 0;
+    margin: 0 auto 28px
+}
+
+.section-head:has(+.inner-hero) {
+    width: 88%;
+    margin: 35px auto 0
+}
+/*most of our hero cards, sections and info use this settings*/
+.inner-hero {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+    gap: 5vw;
+    width: 88%;
+    margin: 3vw auto 7vw
+}
+
+.inner-copy {
+    padding: 35px 0
+}
+
+.inner-copy h1 {
+    font-size: clamp(48px, 5vw, 64px);
+    margin: 22px 0;
+    line-height: .98;
+    text-transform: none
+}
+
+.lead {
+    font-size: 16px;
+    color: rgb(26, 26, 26);
+}
+/*picture settings and container settings, general*/
+.inner-art {
+    position: relative;
+    overflow: hidden;
+    min-width: 0
+}
+
+.inner-art img {
+    width: 100%;
+    height: clamp(390px, 47vw, 680px);
+    object-fit: cover;
+    transition: transform .8s, filter .6s;
+    filter: saturate(.65)
+}
+
+.inner-art:hover img {
+    transform: scale(1.04);
+    filter: saturate(.9)
+}
+
+.art-caption {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    background: rgba(249, 246, 236, .75);
+    padding: 8px 12px;
+    font-size: 12px;
+    letter-spacing: .08em;
+    backdrop-filter: blur(12px)
+}
+
+.section,
+.section.dark {
+    width: 88%;
+    margin: 4vw auto;
+    padding: 4vw 3vw;
+    background: #d8d2c5;
+    border-top: 1px solid rgb(94, 99, 75);
+    color: rgb(26, 26, 26);
+}
+
+.section p {
+    color: rgb(26,26,26);
+}
+
+.section a:not(.cta):not(.btn) {
+    text-decoration: underline;
+    text-underline-offset: 4px
+}
+
+.three,
+.two,
+.split,
+.tool-grid,
+.storyboard,
+.actions,
+.steps,
+.grid,
+.cards,
+.card-grid,
+.action-grid,
+.story-grid,
+.stats,
+.three-col,
+.two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px
+}
+
+.three,
+.storyboard,
+.actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+}
+
+.steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+}
+
+.info-card,
+.card,
+.stat,
+.story-card,
+.action-card,
+.steps>div {
+    border-top: 1px solid rgb(94, 99, 75);
+    padding: 22px 0;
+    min-width: 0;
+    border-bottom: 1px solid rgb(94, 99, 75);
+}
+
+.source-note {
+    font-size: 13px;
+    color: rgb(26,26,26)
+}
+
+.source-list>div,
+.source-list li {
+    border-top: 1px solid rgb(94, 99, 75);
+    padding: 20px 0;
+    overflow-wrap: anywhere
+}
+
+.source-list h3 {
+    margin-top: 10px
+}
+
+.section img {
+    width: 100%
+}
+/*specifically for the film section, story cards at bottom*/
+.story-card img {
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    margin-bottom: 15px
+}
+/*container for film*/
+.film-room {
+    max-width: 1000px;
+    margin: auto
+}
+
+.film-poster {
+    position: relative
+}
+
+.film-overlay {
+    background: rgba(249, 246, 236, .6);
+    padding: 25px
+}
+
+.film-description {
+    padding-top: 25px
+}
+
+video {
+    max-width: 100%
+}
+
+/* visible state and keyboard focus. */
+button,
+.filter,
+.accordion-toggle {
+    background: rgba(26,26,26);
+    border: 1px solid #d8d2c5;
+    color: #d8d2c5;
+    padding: 12px 18px
+}
+
+.accordion-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    text-align: left
+}
+
+.accordion-panel {
+    padding: 15px 22px
+}
+
+.js .accordion-panel {
+    display: none
+}
+
+.js .open .accordion-panel {
+    display: block
+}
+
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0
+}
+
+.filter.selected,
+.selected {
+    background: rgb(94, 99, 75);
+    color: white
+}
+
+.hidden {
+    display: none !important
+}
+/*following are style settings for yes or no form*/
+fieldset {
+    border: 1px solid rgb(26, 26, 26);
+    padding: 18px;
+    margin: 18px 0
+}
+
+label {
+    display: inline-block;
+    margin: 8px
+}
+
+input {
+    accent-color: rgb(94,95,75)
+}
+
+.result {
+    border-left: 2px solid #756352;
+    margin-top: 20px;
+    padding: 20px;
+    background: rgba(249, 246, 236, .45)
+}
+
+.pledges label {
+    display: block
+}
+
+/*last section about footer*/
+.footer {
+    width: 88%;
+    margin: 6vw auto 0;
+    padding: 40px 0;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    border-top: 1px solid rgb(26, 26, 26);
+    font-size: 13px;
+}
+
+.footbrand {
+    display: inline-block;
+    font-size: 43px;
+    margin-bottom: 15px
+}
+
+.motion .reveal:not(.visible) {
+    opacity: 0;
+    transform: translateY(24px)
+}
+
+.reveal{
+    transition: opacity .75s, transform .75s
+}
+
+@media(max-width:1000px) {
+    .edition {
+        display: none
+    }
+
+    .header {
+        gap: 12px
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 5vw, 64px);
+    }
+
+    .hero-frame {
+        height: 43vw
+    }
+
+    .hero-aside {
+        font-size: 14px
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+    }
+}
+/*how the all info looks like in phont mode, screen narrowed*/
+@media(max-width:760px) {
+
+    .header,
+    .hero,
+    .section,
+    .section-head:has(+.inner-hero),
+    .inner-hero,
+    .exhibit,
+    .chapter-list,
+    .footer,
+    .ticker {
+        width: 94%
+    }
+
+    .header {
+        top: 6px;
+        margin-top: 8px;
+        padding: 12px 4vw
+    }
+
+    .menu-toggle {
+        display: block;
+        padding: 7px 13px
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(249, 246, 236, .96);
+        padding: 20px;
+        flex-direction: column;
+        align-items: stretch;
+        
+       
+        
+    }
+
+    .nav.open {
+        display: flex
+    }
+
+    .hero {
+        padding: 20px 4vw 15px
+    }
+
+    .hero-kicker {
+        font-size: 11px;
+        gap: 10px
+    }
+
+    .hero-frame {
+        width: 100%;
+        height: 65vw;
+        min-height: 260px;
+        margin-top: 6vw
+    }
+
+    .hero h1 {
+        top: 49px;
+        left: 4vw;
+        font-size: clamp(43px, 8.4vw, 64px);
+    }
+    
+
+    .hero-sub {
+        font-size: clamp(24px, 6vw, 32px);
+        left: 6vw;
+        bottom: auto;
+        top: calc(65vw - 35px)
+    }
+
+    .hero-aside {
+        position: static;
+        width: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding-top: 20px
+    }
+
+    .hero-aside p {
+        margin: 0;
+        max-width: 40%
+    }
+
+    .hero-aside .mono {
+        display: none
+    }
+
+    .hero-index {
+        margin-top: 18px
+    }
+
+    .hero-photo {
+        transform: none !important
+    }
+
+    .inner-hero,
+    .exhibit,
+    .three,
+    .two,
+    .split,
+    .tool-grid,
+    .storyboard,
+    .actions,
+    .steps,
+    .grid,
+    .cards,
+    .card-grid,
+    .action-grid,
+    .story-grid,
+    .stats,
+    .three-col,
+    .two-col {
+        grid-template-columns: 1fr
+    }
+
+    .inner-copy {
+        padding: 15px 0
+    }
+
+    .inner-art img {
+        height: 55vh
+    }
+
+    .section {
+        padding: 30px 5vw
+    }
+
+    .manifesto {
+        padding: 60px 5vw
+    }
+
+    .exhibit {
+        gap: 25px
+    }
+
+    .exhibit img {
+        height: 50vh
+    }
+
+    .footer {
+        padding: 30px 4vw;
+        flex-direction: column
+    }
+
+    .section-head {
+        flex-wrap: wrap
+    }
+}
+/*this is for people willing to use reduced-motions*/
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *:before,
+    *:after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important
+    }
+
+    .motion .reveal {
+        opacity: 1 !important;
+        transform: none !important
+    }
+
+    .hero-photo {
+        transform: none !important
+    }
+}
+
+
+/* Main short film player */
+
+.main-film {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    background: #171714;
+}
+
+/* Cinematic presentation */
+
+.film-poster {
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(40, 35, 28, 0.12);
+}
+
+.film-room {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.film-overlay {
+    padding: 30px;
+    background:#a7adb3;
+    backdrop-filter: blur(20px);
+}
